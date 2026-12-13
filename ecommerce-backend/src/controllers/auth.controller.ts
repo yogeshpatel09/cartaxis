@@ -1,9 +1,35 @@
-import pool from '../config/db.js';
-import verifyToken from '../middleware/auth.middleware.js';
+
+import type { Request, Response } from 'express';
+import pool from '../config/DB.js';
 import { createUser } from '../services/auth.service.js';
 import { generateToken } from '../utils/jwt.js';
-import bcrypt from 'bcrypt'
-export const signup = async (req, res) => {
+import bcrypt from 'bcrypt';
+
+interface LoginRequestBody {
+    email: string;
+    password: string;
+}
+
+interface SignupRequestBody {
+    name: string;
+    email: string;
+    mobile: string;
+    password: string;
+}
+
+interface User {
+    id: number;
+    name: string;
+    email: string;
+    mobile: string;
+    password: string;
+    role: string;
+}
+
+export const signup = async (
+    req: Request<{}, {}, SignupRequestBody>,
+    res: Response
+) => {
     try {
         const { name, email, mobile, password } = req.body;
 
@@ -14,12 +40,7 @@ export const signup = async (req, res) => {
             });
         }
 
-        const user = await createUser({
-            name,
-            email,
-            mobile,
-            password
-        });
+        const user = await createUser({ name, email, mobile, password });
         const token = generateToken(user.id, user.email, user.role);
 
         res.cookie('token', token, {
@@ -29,14 +50,18 @@ export const signup = async (req, res) => {
             maxAge: 15 * 60 * 1000,
             path: '/'
         });
+
         return res.status(201).json({
             success: true,
             message: 'Account created successfully',
             data: user
         });
-
-    } catch (error) {
-        if (error.code === 'USER_ALREADY_EXISTS') {
+    } catch (error: unknown) {
+        if (
+            error instanceof Error &&
+            'code' in error &&
+            error.code === 'USER_ALREADY_EXISTS'
+        ) {
             return res.status(409).json({
                 success: false,
                 message: error.message
@@ -52,30 +77,37 @@ export const signup = async (req, res) => {
     }
 };
 
-export const login = async (req, res) => {
+export const login = async (
+    req: Request<{}, {}, LoginRequestBody>,
+    res: Response
+) => {
     try {
-        const { email, mobile, password } = req.body;
+        const { email, password } = req.body;
+
         const [result] = await pool.execute(
-            `SELECT * FROM users 
-            WHERE email = ?`,
+            'SELECT * FROM users WHERE email = ?',
             [email]
         );
 
-        const user = result[0];
+        const users = result as User[];
+        const user = users[0];
 
-        if (result.length === 0) {
+        if (!user) {
             return res.status(404).json({
                 success: false,
                 message: 'User not found'
             });
         }
+
         const isValidPassword = await bcrypt.compare(password, user.password);
+
         if (!isValidPassword) {
             return res.status(401).json({
                 success: false,
                 message: 'Invalid email or password'
             });
         }
+
         const token = generateToken(user.id, user.email, user.role);
 
         res.cookie('token', token, {
@@ -85,9 +117,10 @@ export const login = async (req, res) => {
             maxAge: 15 * 60 * 1000,
             path: '/'
         });
+
         return res.status(200).json({
             success: true,
-            message: 'user login successfully',
+            message: 'User login successfully',
             data: {
                 id: user.id,
                 name: user.name,
@@ -96,8 +129,7 @@ export const login = async (req, res) => {
                 role: user.role
             }
         });
-
-    } catch (error) {
+    } catch (error: unknown) {
         console.error('Login error:', error);
 
         return res.status(500).json({
@@ -105,19 +137,16 @@ export const login = async (req, res) => {
             message: 'Internal server error'
         });
     }
-}
+};
 
-export const getMe = async (req, res) => {
-    const user = req.user;
-    console.log(user)
-
+export const getMe = async (req: Request, res: Response) => {
     return res.status(200).json({
         success: true,
-        data: user
+        data: req.user
     });
 };
 
-export const logOut = async (req, res) => {
+export const logOut = async (_req: Request, res: Response) => {
     res.clearCookie('token', {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -129,4 +158,4 @@ export const logOut = async (req, res) => {
         success: true,
         message: 'Logout successfully'
     });
-}
+};
