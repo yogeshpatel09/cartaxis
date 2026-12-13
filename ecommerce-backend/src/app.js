@@ -1,12 +1,17 @@
 import express from 'express';
 import pool from './config/DB.js';
-
+import authRoutes from './routes/auth.routes.js';
+import cookieParser from 'cookie-parser';
+import verifyToken from './middleware/auth.middleware.js';
 const app = express();
 
 app.use(express.json()); // for convert data to json
 
+app.use(cookieParser());
+app.use('/api/auth', authRoutes);
+
 app.get("/", (req, res) => {
-    res.send("welcome to YOGESH Team")
+    res.send(`welcome to YOGESH Team ${verifyToken} `)
 })
 
 app.get("/health/db", async (req, res) => {
@@ -27,4 +32,5 @@ app.get("/health/db", async (req, res) => {
         });
     }
 })
+
 export default app;
