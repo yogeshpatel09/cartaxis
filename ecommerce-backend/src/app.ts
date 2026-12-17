@@ -5,6 +5,10 @@ import uploadRoutes from '../src/routes/upload.routes.js'
 import cookieParser from 'cookie-parser';
 import categories from '../src/routes/category.routes.js'
 import productRoutes from '../src/routes/product.routes.js'
+import cartRoutes from './routes/cart.routes.js';
+import addressRoutes from './routes/address.routes.js';
+import orderRoutes from './routes/order.routes.js';
+import trackingRoutes from './routes/tracking.routes.js';
 const app = express();
 
 app.use(express.json());
@@ -15,6 +19,10 @@ app.use('/api/auth', authRoutes);
 app.use('/api/upload', uploadRoutes);
 app.use('/api', categories);
 app.use('/api', productRoutes);
+app.use('/api', cartRoutes);
+app.use('/api', addressRoutes);
+app.use('/api', orderRoutes);
+app.use('/api', trackingRoutes);
 app.get('/', (req, res) => {
     res.send('Welcome to YOGESH Team');
 });
