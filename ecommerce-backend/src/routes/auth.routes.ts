@@ -1,12 +1,7 @@
 import { Router } from 'express';
-import {
-    signup,
-    login,
-    getMe,
-    logOut
-} from '../controllers/auth.controller.js';
 
 import verifyToken from '../middleware/auth.middleware.js';
+import { getMe, login, logOut, signup } from '../controllers/auth.controller.js';
 
 const router = Router();
 

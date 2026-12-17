@@ -1,15 +1,20 @@
 import express from 'express';
 import pool from './config/DB.js';
 import authRoutes from './routes/auth.routes.js';
+import uploadRoutes from '../src/routes/upload.routes.js'
 import cookieParser from 'cookie-parser';
-
+import categories from '../src/routes/category.routes.js'
+import productRoutes from '../src/routes/product.routes.js'
 const app = express();
 
 app.use(express.json());
 app.use(cookieParser());
+app.use(express.urlencoded({ extended: true }));
 
 app.use('/api/auth', authRoutes);
-
+app.use('/api/upload', uploadRoutes);
+app.use('/api', categories);
+app.use('/api', productRoutes);
 app.get('/', (req, res) => {
     res.send('Welcome to YOGESH Team');
 });
