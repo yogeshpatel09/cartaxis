@@ -1,0 +1,69 @@
+
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-primary: #A66B50;
+  --color-primary-dark: #8F553D;
+  --color-primary-light: #C58E73;
+
+  --color-secondary: #D9B8A1;
+  --color-accent: #F3E7DC;
+
+  /* Background */
+  --color-background: #FAF8F5;
+  --color-surface: #FFFFFF;
+  --color-surface-secondary: #F7F0E9;
+
+  /* Text */
+  --color-foreground: #4A332C;
+  --color-text-secondary: #927D70;
+  --color-text-muted: #A99A90;
+
+  /* Borders */
+  --color-border: #E8D9CC;
+
+  /* Status Colors */
+  --color-success: #71845B;
+  --color-warning: #D69B54;
+  --color-danger: #C76D5D;
+  --color-info: #7795A5;
+
+  /* Typography */
+  --font-sans: "Inter", sans-serif;
+  --font-heading: "Playfair Display", serif;
+
+  /* Radius */
+  --radius-card: 16px;
+  --radius-button: 10px;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
