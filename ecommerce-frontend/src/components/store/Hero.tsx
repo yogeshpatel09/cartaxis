@@ -34,7 +34,7 @@ const Hero = ({
 }: IHeroProps) => {
   return (
     <>
-      <section className="">
+      <section className="bg-surface-secondary">
           <div className="relative isolate flex min-h-[390px] items-center overflow-hidden bg-[#EEDDD0] sm:min-h-[460px] lg:min-h-[490px]">
             <img
               src={image}
@@ -96,7 +96,7 @@ const Hero = ({
       </section>
 
       {/* Shopping Benefits */}
-      <section className="py-7 sm:py-9">
+      <section className="py-7 sm:py-9 bg-surface-secondary">
         <Container>
           <div className="grid grid-cols-2 gap-5 sm:grid-cols-4 sm:gap-4">
             {benefits.map((benefit) => (

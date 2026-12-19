@@ -33,13 +33,9 @@ const Logo = ({
   const currentSize = sizes[size];
 
   return (
-    <div className={`inline-flex items-center gap-2 ${className}`}>
-      <div className="flex items-center justify-center rounded-xl bg-primary p-2 text-white">
-        <Icon
-          name="IconShoppingBag"
-          size={currentSize.icon}
-          strokeWidth={1.8}
-        />
+    <div className={`inline-flex items-center ${className}`}>
+      <div className="flex items-center justify-center rounded-xl text-white">
+        <img src="public/logo/logo.png" alt="" className="h-10 w-10" />
       </div>
 
       <div className="flex flex-col">
