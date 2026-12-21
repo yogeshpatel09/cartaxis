@@ -20,7 +20,7 @@ const supportLinks = [
 
 const Footer = () => {
   return (
-    <footer className="mt-16 bg-surface-secondary">
+    <footer className=" bg-surface-secondary">
       <Container>
         <div className="grid grid-cols-1 gap-10 py-12 sm:grid-cols-2 lg:grid-cols-4">
           {/* Brand */}

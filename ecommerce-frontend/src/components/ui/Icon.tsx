@@ -1,13 +1,16 @@
+
 import * as React from "react";
 import { icons } from "@tabler/icons-react";
 import type { IIconProps } from "../../interfaces/icons";
 
-export const Icon: React.FC<IIconProps> = ({
+export type TablerIconName = keyof typeof icons;
+
+const Icon: React.FC<IIconProps> = ({
   name,
   size = 24,
   color = "currentColor",
   strokeWidth = 2,
-  className = "",
+  className = "text-white",
 }) => {
   const TablerIcon = icons[name];
 
