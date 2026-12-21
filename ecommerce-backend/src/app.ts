@@ -12,13 +12,26 @@ import trackingRoutes from "./routes/tracking.routes.js";
 import paymentRoutes from "./routes/payment.routes.js";
 import cors from "cors";
 const app = express();
+const allowedOrigins = [
+  "http://localhost:5173",
+  "https://cartaxis.pages.dev",
+  "https://cartaxis.yogeshpatel7028.workers.dev/",
+];
+
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: (origin, callback) => {
+      // Allow requests without origin (e.g. Postman/server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error("Not allowed by CORS"));
+    },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
-  }),
+  })
 );
 app.use(express.json());
 app.use(cookieParser());
