@@ -12,6 +12,17 @@ export interface IProduct {
   is_active: boolean;
   created_at: string;
   updated_at: string;
+  category_name?: string;
+  images?: IProductImage[];
+}
+
+export interface IProductImage {
+  id: number;
+  product_id: number;
+  image_url: string;
+  image_public_id: string | null;
+  is_primary: boolean;
+  sort_order: number;
 }
 
 export interface ICreateProduct {
@@ -39,4 +50,10 @@ export interface IProductResponse {
   success: boolean;
   message: string;
   data: IProduct[];
+}
+
+export interface IProductDetailResponse {
+  success: boolean;
+  message: string;
+  data: IProduct;
 }

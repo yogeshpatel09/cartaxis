@@ -1,14 +1,13 @@
 
-import { IconArrowRight, IconShoppingBag } from "@tabler/icons-react";
+
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 import CategorySection from "../../components/store/CategorySection";
 import Hero from "../../components/store/Hero";
+import ProductSection from "../../components/store/ProductSection";
 import type { ICategory } from "../../interfaces/category";
 import type { IProduct } from "../../interfaces/product";
 import { getCategories } from "../../services/api/category";
 import { getProducts } from "../../services/api/product";
-import ProductSection from "../../components/store/ProductSection";
 
 const Home = () => {
     const [products, setProducts] = useState<IProduct[]>([]);
@@ -22,7 +21,7 @@ const Home = () => {
         fetchCategories();
     }, []);
     const fetchProduct = async () => {
-        try {
+        try { 
             const res: any = await getProducts();
             setProducts(res.data.data);
             setLoading(false)

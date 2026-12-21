@@ -4,9 +4,9 @@ import { getProducts } from "../../services/api/product";
 import Container from "../../components/common/Container";
 import Breadcrumb from "../../components/common/Breadcrumb";
 import LoadingState from "../../components/common/LoadingState";
-import ErrorState from "../../components/common/EmptyState";
+import ErrorState from "../../components/common/ErrorState";
 import ProductCard from "../../components/store/ProductCard";
-import EmptyState from "../../components/common/ErrorState";
+import EmptyState from "../../components/common/EmptyState";
 
 const Shop = () => {
   const [products, setProducts] = useState<IProduct[]>([]);
@@ -21,7 +21,7 @@ const Shop = () => {
       const response = await getProducts();
 
       setProducts(
-        response.data.data.filter((product) => product.is_active === 1)
+        response.data.data.filter((product:IProduct) => product.is_active)
       );
     } catch (err) {
       console.error("Products API error:", err);

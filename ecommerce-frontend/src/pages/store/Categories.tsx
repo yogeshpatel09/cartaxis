@@ -4,8 +4,8 @@ import { Link } from "react-router-dom";
 import type { ICategory } from "../../interfaces/category";
 import { getCategories } from "../../services/api/category";
 import Container from "../../components/common/Container";
-import EmptyState from "../../components/common/ErrorState";
-import ErrorState from "../../components/common/EmptyState";
+import EmptyState from "../../components/common/EmptyState";
+import ErrorState from "../../components/common/ErrorState";
 import LoadingState from "../../components/common/LoadingState";
 import Breadcrumb from "../../components/common/Breadcrumb";
 import Icon from "../../components/ui/Icon";
@@ -18,7 +18,7 @@ function Categories() {
     useEffect(() => {
         const fetchCategories = async () => {
             try {
-                const response: any = await getCategories();
+                const response = await getCategories();
                 setCategories(response.data.data);
             } catch (err:any) {
                 console.error("Categories API error:", err);

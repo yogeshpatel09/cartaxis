@@ -1,15 +1,15 @@
-import type { ICategory } from "../../interfaces/category";
+import type { ICategory, ICategoryResponse } from "../../interfaces/category";
 import { http } from "../http";
 
 
 // Get All Categories
 export const getCategories = () => {
-  return http.get<ICategory[]>("/categories");
+  return http.get<ICategoryResponse>("/categories");
 };
 
 // Get Category By ID
 export const getCategory = (id: number) => {
-  return http.get<ICategory>(`/categories/${id}`);
+  return http.get<ICategoryResponse>(`/categories/${id}`);
 };
 
 // Create Category

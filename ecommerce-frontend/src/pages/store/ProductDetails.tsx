@@ -6,8 +6,8 @@ import type { IProduct } from "../../interfaces/product";
 import { getProduct, getProducts } from "../../services/api/product";
 import Container from "../../components/common/Container";
 import LoadingState from "../../components/common/LoadingState";
-import ErrorState from "../../components/common/EmptyState";
-import EmptyState from "../../components/common/ErrorState";
+import ErrorState from "../../components/common/ErrorState";
+import EmptyState from "../../components/common/EmptyState";
 import Breadcrumb from "../../components/common/Breadcrumb";
 import { addToCart } from "../../services/api/cart";
 
@@ -32,7 +32,7 @@ const ProductDetails = () => {
       const productsResponse = await getProducts();
 
       const matchedProduct = productsResponse.data.data.find(
-        (item) => item.slug === slug && item.is_active === 1
+        (item) => item.slug === slug && item.is_active
       );
 
       if (!matchedProduct) {
@@ -122,6 +122,7 @@ const ProductDetails = () => {
   const discount = hasDiscount
     ? Math.round(((comparePrice - price) / comparePrice) * 100)
     : 0;
+  const primaryImage = product.images?.[0]?.image_url ?? product.image_url;
 
   return (
     <Container>
@@ -139,7 +140,15 @@ const ProductDetails = () => {
           {/* Product Image */}
           <div className="overflow-hidden rounded-card border border-border bg-surface-secondary">
             <div className="flex aspect-square items-center justify-center">
-              <IconShoppingCart size={72} stroke={1} className="text-text-muted" />
+              {primaryImage ? (
+                <img
+                  src={primaryImage}
+                  alt={product.name}
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <IconShoppingCart size={72} stroke={1} className="text-text-muted" />
+              )}
             </div>
           </div>
 

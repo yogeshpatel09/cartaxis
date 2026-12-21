@@ -8,8 +8,8 @@ import { getProducts } from "../../services/api/product";
 import Container from "../../components/common/Container";
 import Breadcrumb from "../../components/common/Breadcrumb";
 import LoadingState from "../../components/common/LoadingState";
-import ErrorState from "../../components/common/EmptyState";
-import EmptyState from "../../components/common/ErrorState";
+import ErrorState from "../../components/common/ErrorState";
+import EmptyState from "../../components/common/EmptyState";
 import Icon from "../../components/ui/Icon";
 import ProductCard from "../../components/store/ProductCard";
 
@@ -32,7 +32,7 @@ function CategoryDetails() {
             const categoriesResponse = await getCategories();
 
             const matchedCategory = categoriesResponse.data.data.find(
-                (item) => item.slug === slug && item.is_active === 1
+                (item) => item.slug === slug && item.is_active 
             );
 
             if (!matchedCategory) {
@@ -50,7 +50,7 @@ function CategoryDetails() {
 
             setCategory(categoryData[0] ?? null);
             setProducts(productResponse.data.data.filter(
-                (product) => product.is_active === 1
+                (product) => product.is_active
             ));
         } catch (err) {
             console.error("Category details API error:", err);

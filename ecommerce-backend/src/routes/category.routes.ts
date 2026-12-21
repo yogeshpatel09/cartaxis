@@ -6,7 +6,7 @@ import upload from "../middleware/upload.middleware.js";
 const router = Router();
 
 router.post('/categories', upload.single('image'), verifyToken, createCategory);
-router.get('/categories', verifyToken, getCategories);
+router.get('/categories', getCategories);
 router.put(
     '/categories/:id',
     verifyToken,
@@ -22,7 +22,6 @@ router.delete(
 
 router.get(
     '/categories/:id',
-    verifyToken,
     getOneCategories
 );
 

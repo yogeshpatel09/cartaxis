@@ -1,28 +1,24 @@
 import Icon from "../ui/Icon";
 
 
-interface EmptyStateProps {
+interface ErrorStateProps {
   title?: string;
   message?: string;
-  icon?: string;
-  actionLabel?: string;
-  onAction?: () => void;
+  onRetry?: () => void;
 }
 
-const EmptyState = ({
-  title = "No Data Found",
-  message = "There is nothing to display right now.",
-  icon = "IconInbox",
-  actionLabel,
-  onAction,
-}: EmptyStateProps) => {
+const ErrorState = ({
+  title = "Something went wrong",
+  message = "We couldn't load the data. Please try again.",
+  onRetry,
+}: ErrorStateProps) => {
   return (
     <div className="rounded-card border border-border bg-surface px-6 py-12 text-center">
       <Icon
-        name={icon}
-        size={44}
-        strokeWidth={1.4}
-        className="mx-auto text-text-muted"
+        name="IconAlertCircle"
+        size={42}
+        strokeWidth={1.5}
+        className="mx-auto text-danger"
       />
 
       <h2 className="mt-4 text-lg font-semibold text-foreground">
@@ -33,17 +29,17 @@ const EmptyState = ({
         {message}
       </p>
 
-      {actionLabel && onAction && (
+      {onRetry && (
         <button
           type="button"
-          onClick={onAction}
+          onClick={onRetry}
           className="mt-5 rounded-button bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-dark"
         >
-          {actionLabel}
+          Try Again
         </button>
       )}
     </div>
   );
 };
 
-export default EmptyState;
+export default ErrorState;

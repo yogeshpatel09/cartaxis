@@ -1,15 +1,20 @@
-import type { IProduct, IProductParams } from "../../interfaces/product";
+import type {
+  IProduct,
+  IProductDetailResponse,
+  IProductParams,
+  IProductResponse,
+} from "../../interfaces/product";
 import { http } from "../http";
 
 
 // Get All Products
 export const getProducts = (params?: IProductParams) => {
-  return http.get<IProduct[]>("/products", { params });
+  return http.get<IProductResponse>("/products", { params });
 };
 
 // Get Product By ID
 export const getProduct = (id: number) => {
-  return http.get<IProduct>(`/products/${id}`);
+  return http.get<IProductDetailResponse>(`/products/${id}`);
 };
 
 // Create Product

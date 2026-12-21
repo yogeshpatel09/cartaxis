@@ -1,7 +1,7 @@
-import type { IconProps } from "@tabler/icons-react";
+import type { TablerIconName } from "../components/ui/Icon";
 
-export interface IIconProps extends IconProps {
-  name: keyof typeof import("@tabler/icons-react").icons;
+export interface IIconProps {
+  name: TablerIconName;
   size?: number;
   color?: string;
   strokeWidth?: number;
