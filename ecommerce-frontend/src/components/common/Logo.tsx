@@ -35,7 +35,7 @@ const Logo = ({
   return (
     <div className={`inline-flex items-center ${className}`}>
       <div className="flex items-center justify-center rounded-xl text-white">
-        <img src="public/logo/logo.png" alt="" className="h-10 w-10" />
+        <img src="/logo/logo.png" alt="" className="h-10 w-10" />
       </div>
 
       <div className="flex flex-col">
