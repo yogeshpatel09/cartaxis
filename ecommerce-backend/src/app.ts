@@ -14,8 +14,9 @@ import cors from "cors";
 const app = express();
 const allowedOrigins = [
   "http://localhost:5173",
+  "https://cartaxis.vercel.app",
   "https://cartaxis.pages.dev",
-  "https://cartaxis.yogeshpatel7028.workers.dev/",
+  "https://develop.cartaxis.pages.dev",
 ];
 
 app.use(
@@ -31,7 +32,7 @@ app.use(
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
     allowedHeaders: ["Content-Type", "Authorization"],
-  })
+  }),
 );
 app.use(express.json());
 app.use(cookieParser());
