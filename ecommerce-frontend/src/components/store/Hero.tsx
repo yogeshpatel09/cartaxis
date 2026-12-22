@@ -30,7 +30,7 @@ interface IHeroProps {
 }
 
 const Hero = ({
-  image = "/public/banners/banner1.jpg",
+  image = "/banners/banner1.jpg",
 }: IHeroProps) => {
   return (
     <>
