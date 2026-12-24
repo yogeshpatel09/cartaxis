@@ -3,7 +3,12 @@ import type { Request, Response } from 'express';
 import pool from '../config/DB.js';
 import { createUser } from '../services/auth.service.js';
 import { generateToken } from '../utils/jwt.js';
+import {
+    getAuthCookieClearOptions,
+    getAuthCookieOptions,
+} from '../utils/auth-cookie.js';
 import bcrypt from 'bcrypt';
+import type { RowDataPacket } from 'mysql2';
 
 interface LoginRequestBody {
     email: string;
@@ -43,13 +48,7 @@ export const signup = async (
         const user = await createUser({ name, email, mobile, password });
         const token = generateToken(user.id, user.email, user.role);
 
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
-            maxAge: 15 * 60 * 1000,
-            path: '/'
-        });
+        res.cookie('token', token, getAuthCookieOptions());
 
         return res.status(201).json({
             success: true,
@@ -110,13 +109,7 @@ export const login = async (
 
         const token = generateToken(user.id, user.email, user.role);
 
-        res.cookie('token', token, {
-            httpOnly: true,
-            secure: process.env.NODE_ENV === 'production',
-            sameSite: 'lax',
-            maxAge: 15 * 60 * 1000,
-            path: '/'
-        });
+        res.cookie('token', token, getAuthCookieOptions());
 
         return res.status(200).json({
             success: true,
@@ -140,19 +133,50 @@ export const login = async (
 };
 
 export const getMe = async (req: Request, res: Response) => {
-    return res.status(200).json({
-        success: true,
-        data: req.user
-    });
+    try {
+        const userId =
+            typeof req.user === 'object' && req.user !== null
+                ? Number(req.user.id)
+                : Number.NaN;
+
+        if (!Number.isInteger(userId) || userId <= 0) {
+            return res.status(401).json({
+                success: false,
+                message: 'Invalid authentication token',
+            });
+        }
+
+        const [users] = await pool.execute<RowDataPacket[]>(
+            `SELECT id, name, email, mobile, role
+             FROM users
+             WHERE id = ?`,
+            [userId],
+        );
+        const user = users[0];
+
+        if (!user) {
+            res.clearCookie('token', getAuthCookieClearOptions());
+            return res.status(401).json({
+                success: false,
+                message: 'Account no longer exists',
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            data: user,
+        });
+    } catch (error) {
+        console.error('Get current user error:', error);
+        return res.status(500).json({
+            success: false,
+            message: 'Unable to load the authenticated user',
+        });
+    }
 };
 
 export const logOut = async (_req: Request, res: Response) => {
-    res.clearCookie('token', {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        path: '/'
-    });
+    res.clearCookie('token', getAuthCookieClearOptions());
 
     return res.status(200).json({
         success: true,

@@ -1,15 +1,16 @@
 import type {
   IAddToCart,
-  ICartItem,
+  IAddToCartResult,
   ICartResponse,
   IUpdateCart,
 } from "../../interfaces/cart";
+import type { IApiMessageResponse, IApiResponse } from "../../interfaces/api";
 import { http } from "../http";
 
 
 // Add Product To Cart
 export const addToCart = (data: IAddToCart) => {
-  return http.post<ICartItem>("/cart", data);
+  return http.post<IApiResponse<IAddToCartResult>>("/cart", data);
 };
 
 // Get Cart
@@ -19,15 +20,15 @@ export const getCart = () => {
 
 // Update Cart Item Quantity
 export const updateCartItem = (id: number, data: IUpdateCart) => {
-  return http.put<ICartItem>(`/cart/${id}`, data);
+  return http.put<IApiMessageResponse>(`/cart/${id}`, data);
 };
 
 // Remove Cart Item
 export const removeCartItem = (id: number) => {
-  return http.delete(`/cart/${id}`);
+  return http.delete<IApiMessageResponse>(`/cart/${id}`);
 };
 
 // Clear Cart
 export const clearCart = () => {
-  return http.delete("/cart");
+  return http.delete<IApiMessageResponse>("/cart");
 };

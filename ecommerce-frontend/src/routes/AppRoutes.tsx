@@ -15,6 +15,14 @@ import Register from "../pages/auth/Register";
 import ForgotPassword from "../pages/auth/ForgotPassword";
 import ResetPassword from "../pages/auth/ResetPassword";
 import ProtectedRoute from "./ProtectedRoute";
+import Dashboard from "../pages/account/Dashboard";
+import Profile from "../pages/account/Profile";
+import Orders from "../pages/account/Orders";
+import OrderDetails from "../pages/account/OrderDetails";
+import Addresses from "../pages/account/Addresses";
+import AddressForm from "../pages/account/AddressForm";
+import Checkout from "../pages/store/Checkout";
+import PaymentResult from "../pages/store/PaymentResult";
 
 const AppRoutes = () => {
   return (
@@ -32,10 +40,12 @@ const AppRoutes = () => {
         <Route path="best-sellers" element={<PagePlaceholder title="Best Sellers" />} />
         <Route path="brands" element={<PagePlaceholder title="Brands" />} />
         <Route path="brand/:slug" element={<PagePlaceholder title="Brand Products" />} />
-        <Route path="cart" element={<Cart />} />
+        <Route element={<ProtectedRoute />}>
+          <Route path="cart" element={<Cart />} />
+          <Route path="checkout" element={<Checkout />} />
+          <Route path="payment/result" element={<PaymentResult />} />
+        </Route>
         <Route path="wishlist" element={<PagePlaceholder title="Wishlist" />} />
-        <Route path="checkout" element={<PagePlaceholder title="Checkout" />} />
-        <Route path="payment/result" element={<PagePlaceholder title="Payment Result" />} />
       </Route>
 
       {/* Authentication Routes */}
@@ -49,16 +59,17 @@ const AppRoutes = () => {
       {/* Account Routes */}
       <Route element={<ProtectedRoute />}>
         <Route path="/account" element={<AccountLayout />}>
-          <Route index element={<PagePlaceholder title="Account Overview" />} />
-          <Route path="profile" element={<PagePlaceholder title="My Profile" />} />
-          <Route path="orders" element={<PagePlaceholder title="My Orders" />} />
-          <Route path="orders/:id" element={<PagePlaceholder title="Order Details" />} />
-          <Route path="addresses" element={<PagePlaceholder title="My Addresses" />} />
-          <Route path="addresses/:id" element={<PagePlaceholder title="Address Form" />} />
+          <Route index element={<Dashboard />} />
+          <Route path="profile" element={<Profile />} />
+          <Route path="orders" element={<Orders />} />
+          <Route path="orders/:id" element={<OrderDetails />} />
+          <Route path="addresses" element={<Addresses />} />
+          <Route path="addresses/new" element={<AddressForm />} />
+          <Route path="addresses/:id" element={<AddressForm />} />
         </Route>
       </Route>
       {/* Admin Routes */}
-      <Route element={<ProtectedRoute />}>
+      <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
         <Route path="/admin" element={<AdminLayout />}>
           <Route index element={<PagePlaceholder title="Admin Dashboard" />} />
 

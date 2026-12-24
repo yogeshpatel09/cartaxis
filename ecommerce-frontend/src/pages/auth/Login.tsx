@@ -1,12 +1,15 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import axios from "axios";
 import { login } from "../../services/api/auth";
 import Icon from "../../components/ui/Icon";
-import { useAuth } from "../../context/AuthContext";
+import { useAuth } from "../../context/useAuth";
 
 const Login = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const { setUser } = useAuth();
+  const navigationState = location.state as { logoutError?: string } | null;
   const [formData, setFormData] = useState({
     email: "",
     password: "",
@@ -14,7 +17,7 @@ const Login = () => {
 
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(navigationState?.logoutError ?? "");
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -23,16 +26,21 @@ const Login = () => {
 
     try {
       const response = await login(formData);
+      if (!response.data.success) {
+        setError(response.data.message || "Unable to login. Please try again.");
+        return;
+      }
+
       const user = response.data.data;
-      if (response.data.success) {
-        setUser(user)
-        navigate(user.role === "admin" ? "/admin" : "/account", {
+      setUser(user);
+      const returnPath = (location.state as { from?: { pathname?: string } } | null)
+        ?.from?.pathname;
+      navigate(returnPath || (user.role === "admin" ? "/admin" : "/account"), {
           replace: true,
         });
-      }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setError(
-        err.response?.data?.message ||
+        (axios.isAxiosError<{ message?: string }>(err) && err.response?.data?.message) ||
         "Unable to login. Please try again."
       );
     } finally {

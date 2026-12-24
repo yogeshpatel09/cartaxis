@@ -23,9 +23,8 @@ function Cart() {
 
   const fetchCart = useCallback(async () => {
     try {
-      setLoading(true);
-      setError("");
       const response = await getCart();
+      setError("");
       setItems(response.data.data.items);
       setTotal(Number(response.data.data.total));
     } catch (err) {
@@ -36,7 +35,14 @@ function Cart() {
     }
   }, []);
 
+  const retryCart = () => {
+    setLoading(true);
+    void fetchCart();
+  };
+
   useEffect(() => {
+    // The request updates state only after its API promise settles.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchCart();
   }, [fetchCart]);
 
@@ -101,7 +107,7 @@ function Cart() {
           <ErrorState
             title="Cart Not Available"
             message={error}
-            onRetry={fetchCart}
+            onRetry={retryCart}
           />
         ) : items.length === 0 ? (
           <EmptyState
