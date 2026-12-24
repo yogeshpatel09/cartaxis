@@ -19,6 +19,17 @@ export interface IUser {
 }
 
 export interface IAuthResponse {
-  user: IUser;
-  message?: string;
+  success: boolean;
+  message: string;
+  data: IUser;
+}
+
+export interface IGetMeResponse {
+  success: boolean;
+  data: IUser;
+}
+
+export interface IApiError {
+  success: false;
+  message: string;
 }
