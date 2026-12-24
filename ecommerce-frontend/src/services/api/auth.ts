@@ -1,4 +1,5 @@
-import type { IAuthResponse, ILoginRequest, ISignupRequest, IUser } from "../../interfaces/auth";
+
+import type { IAuthResponse, IGetMeResponse, ILoginRequest, ISignupRequest } from "../../interfaces/auth";
 import { http } from "../http";
 
 
@@ -14,7 +15,7 @@ export const login = (data: ILoginRequest) => {
 
 // Get Current User
 export const getMe = () => {
-  return http.get<IUser>("/auth/me");
+  return http.get<IGetMeResponse>("/auth/me");
 };
 
 // Logout

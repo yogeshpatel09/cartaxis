@@ -10,6 +10,11 @@ import Categories from "../pages/store/Categories";
 import Shop from "../pages/store/Shop";
 import ProductDetails from "../pages/store/ProductDetails";
 import Cart from "../pages/store/Cart";
+import Login from "../pages/auth/Login";
+import Register from "../pages/auth/Register";
+import ForgotPassword from "../pages/auth/ForgotPassword";
+import ResetPassword from "../pages/auth/ResetPassword";
+import ProtectedRoute from "./ProtectedRoute";
 
 const AppRoutes = () => {
   return (
@@ -17,7 +22,7 @@ const AppRoutes = () => {
       {/* Store Routes */}
       <Route element={<StoreLayout />}>
         <Route index element={<Home />} />
-        <Route path="shop" element={<Shop/>} />
+        <Route path="shop" element={<Shop />} />
         <Route path="categories" element={<Categories />} />
         <Route path="category/:slug" element={<CategoryDetails />} />
         <Route path="product/:slug" element={<ProductDetails />} />
@@ -35,47 +40,49 @@ const AppRoutes = () => {
 
       {/* Authentication Routes */}
       <Route element={<AuthLayout />}>
-        <Route path="/login" element={<PagePlaceholder title="Login" />} />
-        <Route path="/register" element={<PagePlaceholder title="Register" />} />
-        <Route path="/forgot-password" element={<PagePlaceholder title="Forgot Password" />} />
-        <Route path="/reset-password" element={<PagePlaceholder title="Reset Password" />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
       </Route>
 
       {/* Account Routes */}
-      <Route path="/account" element={<AccountLayout />}>
-        <Route index element={<PagePlaceholder title="Account Overview" />} />
-        <Route path="profile" element={<PagePlaceholder title="My Profile" />} />
-        <Route path="orders" element={<PagePlaceholder title="My Orders" />} />
-        <Route path="orders/:id" element={<PagePlaceholder title="Order Details" />} />
-        <Route path="addresses" element={<PagePlaceholder title="My Addresses" />} />
-        <Route path="addresses/:id" element={<PagePlaceholder title="Address Form" />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/account" element={<AccountLayout />}>
+          <Route index element={<PagePlaceholder title="Account Overview" />} />
+          <Route path="profile" element={<PagePlaceholder title="My Profile" />} />
+          <Route path="orders" element={<PagePlaceholder title="My Orders" />} />
+          <Route path="orders/:id" element={<PagePlaceholder title="Order Details" />} />
+          <Route path="addresses" element={<PagePlaceholder title="My Addresses" />} />
+          <Route path="addresses/:id" element={<PagePlaceholder title="Address Form" />} />
+        </Route>
       </Route>
-
       {/* Admin Routes */}
-      <Route path="/admin" element={<AdminLayout />}>
-        <Route index element={<PagePlaceholder title="Admin Dashboard" />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/admin" element={<AdminLayout />}>
+          <Route index element={<PagePlaceholder title="Admin Dashboard" />} />
 
-        <Route path="products" element={<PagePlaceholder title="Products" />} />
-        <Route path="products/create" element={<PagePlaceholder title="Add Product" />} />
-        <Route path="products/:id/edit" element={<PagePlaceholder title="Edit Product" />} />
+          <Route path="products" element={<PagePlaceholder title="Products" />} />
+          <Route path="products/create" element={<PagePlaceholder title="Add Product" />} />
+          <Route path="products/:id/edit" element={<PagePlaceholder title="Edit Product" />} />
 
-        <Route path="categories" element={<PagePlaceholder title="Categories" />} />
-        <Route path="categories/create" element={<PagePlaceholder title="Add Category" />} />
+          <Route path="categories" element={<PagePlaceholder title="Categories" />} />
+          <Route path="categories/create" element={<PagePlaceholder title="Add Category" />} />
 
-        <Route path="orders" element={<PagePlaceholder title="Orders" />} />
-        <Route path="orders/:id" element={<PagePlaceholder title="Order Details" />} />
+          <Route path="orders" element={<PagePlaceholder title="Orders" />} />
+          <Route path="orders/:id" element={<PagePlaceholder title="Order Details" />} />
 
-        <Route path="customers" element={<PagePlaceholder title="Customers" />} />
-        <Route path="customers/:id" element={<PagePlaceholder title="Customer Details" />} />
+          <Route path="customers" element={<PagePlaceholder title="Customers" />} />
+          <Route path="customers/:id" element={<PagePlaceholder title="Customer Details" />} />
 
-        <Route path="inventory" element={<PagePlaceholder title="Inventory" />} />
-        <Route path="payments" element={<PagePlaceholder title="Payments" />} />
-        <Route path="coupons" element={<PagePlaceholder title="Coupons & Discounts" />} />
-        <Route path="banners" element={<PagePlaceholder title="Banners" />} />
-        <Route path="reports" element={<PagePlaceholder title="Reports" />} />
-        <Route path="settings" element={<PagePlaceholder title="Settings" />} />
+          <Route path="inventory" element={<PagePlaceholder title="Inventory" />} />
+          <Route path="payments" element={<PagePlaceholder title="Payments" />} />
+          <Route path="coupons" element={<PagePlaceholder title="Coupons & Discounts" />} />
+          <Route path="banners" element={<PagePlaceholder title="Banners" />} />
+          <Route path="reports" element={<PagePlaceholder title="Reports" />} />
+          <Route path="settings" element={<PagePlaceholder title="Settings" />} />
+        </Route>
       </Route>
-
       {/* 404 */}
       <Route path="*" element={<PagePlaceholder title="404 - Page Not Found" description="The page you're looking for doesn't exist." />} />
     </Routes>

@@ -10,7 +10,7 @@ const Icon: React.FC<IIconProps> = ({
   size = 24,
   color = "currentColor",
   strokeWidth = 2,
-  className = "text-white",
+  className = "text-foreground transition-colors hover:text-primary",
 }) => {
   const TablerIcon = icons[name];
 
