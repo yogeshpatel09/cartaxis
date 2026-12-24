@@ -1,10 +1,14 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import Icon from "../../components/ui/Icon";
 import { signup } from "../../services/api/auth";
+import { useAuth } from "../../context/useAuth";
+import axios from "axios";
 
 const Register = () => {
   const navigate = useNavigate();
+  const location = useLocation();
+  const { setUser } = useAuth();
 
   const [formData, setFormData] = useState({
     name: "",
@@ -46,13 +50,16 @@ const Register = () => {
       const user = response.data.data;
 
       if (response.data.success) {
-        navigate(user.role === "admin" ? "/admin" : "/account", {
+        setUser(user);
+        const returnPath = (location.state as { from?: { pathname?: string } } | null)
+          ?.from?.pathname;
+        navigate(returnPath || (user.role === "admin" ? "/admin" : "/account"), {
           replace: true,
         });
       }
-    } catch (err: any) {
+    } catch (err: unknown) {
       setError(
-        err.response?.data?.message ||
+        (axios.isAxiosError<{ message?: string }>(err) && err.response?.data?.message) ||
           "Unable to create account. Please try again."
       );
     } finally {

@@ -1,6 +1,7 @@
 
 import { useCallback, useEffect, useState } from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import axios from "axios";
 import { IconShoppingCart, IconMinus, IconPlus, IconArrowLeft } from "@tabler/icons-react";
 import type { IProduct } from "../../interfaces/product";
 import { getProduct, getProducts } from "../../services/api/product";
@@ -10,10 +11,14 @@ import ErrorState from "../../components/common/ErrorState";
 import EmptyState from "../../components/common/EmptyState";
 import Breadcrumb from "../../components/common/Breadcrumb";
 import { addToCart } from "../../services/api/cart";
+import { useAuth } from "../../context/useAuth";
 
 
 const ProductDetails = () => {
   const { slug } = useParams<{ slug: string }>();
+  const navigate = useNavigate();
+  const location = useLocation();
+  const { isAuthenticated } = useAuth();
 
   const [product, setProduct] = useState<IProduct | null>(null);
   const [quantity, setQuantity] = useState(1);
@@ -26,10 +31,8 @@ const ProductDetails = () => {
     if (!slug) return;
 
     try {
-      setLoading(true);
-      setError("");
-
       const productsResponse = await getProducts();
+      setError("");
 
       const matchedProduct = productsResponse.data.data.find(
         (item) => item.slug === slug && item.is_active
@@ -52,11 +55,17 @@ const ProductDetails = () => {
   }, [slug]);
 
   useEffect(() => {
+    // The request updates state only after its API promise settles.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchProduct();
   }, [fetchProduct]);
 
   const handleAddToCart = async () => {
     if (!product) return;
+    if (!isAuthenticated) {
+      navigate("/login", { state: { from: location } });
+      return;
+    }
 
     try {
       setAddingToCart(true);
@@ -70,6 +79,10 @@ const ProductDetails = () => {
       setCartMessage("Product added to cart successfully.");
     } catch (err) {
       console.error("Add to cart error:", err);
+      if (axios.isAxiosError(err) && err.response?.status === 401) {
+        navigate("/login", { state: { from: location } });
+        return;
+      }
       setCartMessage("Unable to add product. Please login and try again.");
     } finally {
       setAddingToCart(false);

@@ -12,22 +12,49 @@ import trackingRoutes from "./routes/tracking.routes.js";
 import paymentRoutes from "./routes/payment.routes.js";
 import cors from "cors";
 const app = express();
-const allowedOrigins = [
+const trustedFrontendOrigins = [
   "http://localhost:5173",
   "https://cartaxis.vercel.app",
   "https://cartaxis.pages.dev",
   "https://develop.cartaxis.pages.dev",
 ];
+const localDevelopmentOrigins =
+  process.env.NODE_ENV === "production"
+    ? []
+    : ["http://localhost:5173", "http://127.0.0.1:5173"];
+const configuredOrigins = (process.env.FRONTEND_ORIGINS ?? "")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+const allowedOrigins = new Set(
+  [
+    ...trustedFrontendOrigins,
+    ...localDevelopmentOrigins,
+    ...configuredOrigins,
+  ].map((origin) => {
+    try {
+      return new URL(origin).origin;
+    } catch {
+      throw new Error(
+        "FRONTEND_ORIGINS must contain comma-separated valid origins",
+      );
+    }
+  }),
+);
 
 app.use(
   cors({
     origin: (origin, callback) => {
       // Allow requests without origin (e.g. Postman/server-to-server)
-      if (!origin || allowedOrigins.includes(origin)) {
+      const localDevelopmentOrigin =
+        process.env.NODE_ENV !== "production" &&
+        /^http:\/\/(localhost|127\.0\.0\.1):\d+$/.test(origin ?? "");
+
+      if (!origin || allowedOrigins.has(origin) || localDevelopmentOrigin) {
         return callback(null, true);
       }
 
-      return callback(new Error("Not allowed by CORS"));
+      return callback(new Error("Request origin is not allowed by CORS"));
     },
     credentials: true,
     methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],

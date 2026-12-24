@@ -7,19 +7,23 @@ export interface ICart {
 
 export interface ICartItem {
   id: number;
-  cart_id: number;
+  cart_id?: number;
   product_id: number;
   quantity: number;
-  name?: string;
-  slug?: string;
-  price?: number;
-  subtotal?: number;
+  name: string;
+  slug: string;
+  price: number;
+  subtotal: number;
   image_url?: string | null;
-  created_at: string;
-  updated_at: string;
 }
 
 export interface IAddToCart {
+  product_id: number;
+  quantity: number;
+}
+
+export interface IAddToCartResult {
+  cart_id: number;
   product_id: number;
   quantity: number;
 }
@@ -31,7 +35,7 @@ export interface IUpdateCart {
 export interface ICartResponse {
   success: boolean;
   message?: string;
-  data: ICart & {
+  data: {
     cart_id: number;
     items: ICartItem[];
     total: number;

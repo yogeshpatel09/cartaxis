@@ -2,27 +2,33 @@
 
 // Customer APIs
 
-import type { ICreateOrder, IUpdateOrderStatus } from "../../interfaces/order";
+import type {
+  ICreateOrder,
+  ICreatedOrder,
+  IOrder,
+  IUpdateOrderStatus,
+} from "../../interfaces/order";
+import type { IApiMessageResponse, IApiResponse } from "../../interfaces/api";
 import { http } from "../http";
 
 // Create Order
 export const createOrder = (data: ICreateOrder) => {
-  return http.post("/orders", data);
+  return http.post<IApiResponse<ICreatedOrder>>("/orders", data);
 };
 
 // Get User Orders
 export const getUserOrders = () => {
-  return http.get("/orders");
+  return http.get<IApiResponse<IOrder[]>>("/orders");
 };
 
 // Get Order By ID
 export const getOrder = (id: number) => {
-  return http.get(`/orders/${id}`);
+  return http.get<IApiResponse<IOrder>>(`/orders/${id}`);
 };
 
 // Cancel Order
 export const cancelOrder = (id: number) => {
-  return http.delete(`/orders/${id}`);
+  return http.delete<IApiMessageResponse>(`/orders/${id}`);
 };
 
 
@@ -30,7 +36,7 @@ export const cancelOrder = (id: number) => {
 
 // Get All Orders
 export const getAllOrders = () => {
-  return http.get("/admin/orders");
+  return http.get<IApiResponse<IOrder[]>>("/admin/orders");
 };
 
 // Update Order Status
@@ -38,5 +44,5 @@ export const updateOrderStatus = (
   id: number,
   data: IUpdateOrderStatus
 ) => {
-  return http.patch(`/admin/orders/${id}/status`, data);
+  return http.patch<IApiMessageResponse>(`/admin/orders/${id}/status`, data);
 };

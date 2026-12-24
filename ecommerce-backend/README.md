@@ -234,6 +234,13 @@ DB_NAME=ecommerce
 
 # JWT
 JWT_SECRET=your_jwt_secret
+JWT_EXPIRES_IN=8h
+
+# Browser authentication
+FRONTEND_ORIGINS=https://cartaxis.vercel.app,https://cartaxis.pages.dev
+AUTH_COOKIE_SAME_SITE=none
+# Optional when the API and frontend use sibling subdomains:
+# AUTH_COOKIE_DOMAIN=.example.com
 
 # Cloudinary
 CLOUDINARY_CLOUD_NAME=your_cloud_name
@@ -386,11 +393,15 @@ The application uses JWT-based authentication.
 
 - User logs in using credentials.\
 - Backend generates a JWT token.\
-- Token is stored in an HTTP-only cookie.\
+- Token is stored only in an HTTP-only, secure-in-production cookie.\
 - Protected APIs validate the token through authentication middleware.
 - Admin APIs use role-based authorization.
 
-For authenticated requests, make sure cookies are included.
+The cookie lifetime is derived from `JWT_EXPIRES_IN`. Production deployments whose
+frontend and API are on different sites must use `SameSite=None; Secure`; `FRONTEND_ORIGINS`
+must list each exact frontend origin (comma-separated). The frontend Axios client sends
+credentialed requests, and `GET /api/auth/me` restores the current user from the cookie
+after a page refresh. JWTs are never stored in browser local storage.
 
 ---
 

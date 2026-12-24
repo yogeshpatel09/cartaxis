@@ -35,3 +35,16 @@ export interface ICreateAddress {
 export type IUpdateAddress = Partial<
   Omit<ICreateAddress, "is_default">
 >;
+
+export interface IAddressResponse<T> {
+  success: boolean;
+  message?: string;
+  data: T;
+}
+
+export interface IAddressMutationResponse {
+  success: boolean;
+  message: string;
+}
+
+export type ICreatedAddress = Omit<IAddress, "created_at" | "updated_at">;

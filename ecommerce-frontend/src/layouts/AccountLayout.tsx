@@ -1,8 +1,10 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import type { ComponentProps } from "react";
 import Header from "../components/common/Header";
 import Container from "../components/common/Container";
 import Icon from "../components/ui/Icon";
 import Footer from "../components/common/Footer";
+import { useAuth } from "../context/useAuth";
 const navigation = [
   { label: "Overview", path: "/account", icon: "IconLayoutDashboard" },
   { label: "My Profile", path: "/account/profile", icon: "IconUser" },
@@ -11,6 +13,22 @@ const navigation = [
 ];
 
 const AccountLayout = () => {
+  const { logoutUser } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      navigate("/login", { replace: true });
+    } catch (error) {
+      console.error("Unable to log out:", error);
+      navigate("/login", {
+        replace: true,
+        state: { logoutError: "Unable to confirm logout with the server." },
+      });
+    }
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
@@ -35,10 +53,18 @@ const AccountLayout = () => {
                       }`
                     }
                   >
-                    <Icon name={item.icon as any} size={19} />
+                    <Icon name={item.icon as ComponentProps<typeof Icon>["name"]} size={19} />
                     {item.label}
                   </NavLink>
                 ))}
+                <button
+                  type="button"
+                  onClick={() => void handleLogout()}
+                  className="flex items-center gap-3 rounded-button px-4 py-3 text-left text-sm font-medium text-text-secondary transition-colors hover:bg-surface-secondary"
+                >
+                  <Icon name="IconLogout" size={19} />
+                  Logout
+                </button>
               </nav>
             </aside>
 

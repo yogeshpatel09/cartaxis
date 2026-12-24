@@ -1,7 +1,9 @@
 import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
 import Logo from "./Logo";
 import Container from "./Container";
 import Icon from "../ui/Icon";
+import { useAuth } from "../../context/useAuth";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -14,12 +16,23 @@ const navigation = [
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { isAuthenticated, logoutUser } = useAuth();
+  const navigate = useNavigate();
+
+  const handleLogout = async () => {
+    try {
+      await logoutUser();
+      navigate("/login");
+    } catch (error) {
+      console.error("Unable to log out:", error);
+      navigate("/login", {
+        state: { logoutError: "Unable to confirm logout with the server." },
+      });
+    }
+  };
 
   return (
     <header className="sticky top-0 z-40 bg-background">
-
-
-      {/* Main Header */}
       <Container>
         <div className="flex h-20 items-center justify-between gap-4">
           <div className="flex items-center gap-3">
@@ -32,62 +45,59 @@ const Header = () => {
             >
               <Icon name={menuOpen ? "IconX" : "IconMenu2"} size={24} />
             </button>
-
-            <a href="/" aria-label="CartAxis home">
+            <Link to="/" aria-label="CartAxis home">
               <Logo size="md" />
-            </a>
+            </Link>
           </div>
 
-          {/* Search */}
           <div className="hidden max-w-xl flex-1 md:block">
             <div className="flex items-center rounded-button border border-border bg-background px-4">
               <Icon name="IconSearch" size={20} className="text-text-secondary" />
-
               <input
                 type="search"
                 placeholder="Search products, brands and more..."
                 className="w-full bg-transparent px-3 py-3 text-sm outline-none placeholder:text-text-muted"
               />
-
-              <button
-                type="button"
-                aria-label="Search"
-                className="text-primary"
-              >
+              <button type="button" aria-label="Search" className="text-primary">
                 <Icon name="IconArrowRight" size={20} />
               </button>
             </div>
           </div>
 
-          {/* Header Actions */}
           <div className="flex items-center gap-3 sm:gap-5">
-            <a
-              href="/wishlist"
+            <Link
+              to="/wishlist"
               aria-label="Wishlist"
               className="text-foreground transition-colors hover:text-primary"
             >
               <Icon name="IconHeart" size={22} />
-            </a>
-
-            <a
-              href="/account"
+            </Link>
+            <Link
+              to="/account"
               aria-label="My Account"
               className="hidden text-foreground transition-colors hover:text-primary sm:block"
             >
               <Icon name="IconUser" size={22} />
-            </a>
-
-            <a
-              href="/cart"
+            </Link>
+            {isAuthenticated && (
+              <button
+                type="button"
+                onClick={() => void handleLogout()}
+                className="hidden text-sm font-medium text-text-secondary hover:text-primary sm:block"
+              >
+                Logout
+              </button>
+            )}
+            <Link
+              to="/cart"
               aria-label="Shopping Cart"
               className="relative text-foreground transition-colors hover:text-primary"
             >
               <Icon name="IconShoppingCart" size={23} />
-            </a>
+            </Link>
           </div>
         </div>
 
-        {/* Mobile Search */}
         <div className="pb-4 md:hidden">
           <div className="flex items-center rounded-button border border-border bg-background px-3">
             <Icon name="IconSearch" size={19} className="text-text-secondary" />
@@ -100,46 +110,55 @@ const Header = () => {
         </div>
       </Container>
 
-      {/* Desktop Navigation */}
       <nav className="hidden border-y border-border lg:block">
         <Container>
           <div className="flex items-center justify-center gap-8 py-3">
             {navigation.map((item) => (
-              <a
+              <Link
                 key={item.label}
-                href={item.href}
+                to={item.href}
                 className="text-sm font-medium text-text-secondary transition-colors hover:text-primary"
               >
                 {item.label}
-              </a>
+              </Link>
             ))}
           </div>
         </Container>
       </nav>
 
-      {/* Mobile Navigation */}
       {menuOpen && (
         <nav className="border-t border-border bg-surface lg:hidden">
           <Container>
             <div className="flex flex-col py-3">
               {navigation.map((item) => (
-                <a
+                <Link
                   key={item.label}
-                  href={item.href}
+                  to={item.href}
                   onClick={() => setMenuOpen(false)}
                   className="border-b border-border py-3 text-sm font-medium text-foreground last:border-0 hover:text-primary"
                 >
                   {item.label}
-                </a>
+                </Link>
               ))}
-
-              <a
-                href="/account"
+              <Link
+                to="/account"
                 onClick={() => setMenuOpen(false)}
                 className="py-3 text-sm font-medium text-foreground hover:text-primary"
               >
                 My Account
-              </a>
+              </Link>
+              {isAuthenticated && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMenuOpen(false);
+                    void handleLogout();
+                  }}
+                  className="py-3 text-left text-sm font-medium text-foreground hover:text-primary"
+                >
+                  Logout
+                </button>
+              )}
             </div>
           </Container>
         </nav>

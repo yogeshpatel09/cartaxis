@@ -26,6 +26,7 @@ export interface IAuthResponse {
 
 export interface IGetMeResponse {
   success: boolean;
+  message?: string;
   data: IUser;
 }
 
